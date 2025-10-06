@@ -1,0 +1,429 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Ram Jewellers Digital Gold app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "googleId": {
+          "type": "string",
+          "description": "Google ID of the user (for Google sign-in)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "dateJoined": {
+          "type": "string",
+          "description": "Date and time when the user joined the app.",
+          "format": "date-time"
+        },
+        "referralCode": {
+          "type": "string",
+          "description": "The referral code for the user."
+        },
+        "referredBy": {
+          "type": "string",
+          "description": "Reference to User who referred this user. (Relationship: User 1:N User)"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Admin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Admin",
+      "type": "object",
+      "description": "Represents an administrator of the Ram Jewellers Digital Gold app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the admin."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the admin.",
+          "format": "email"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "Hashed password of the admin."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the admin."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the admin."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the admin (e.g., 'superadmin', 'manager')."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "passwordHash"
+      ]
+    },
+    "Wallet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Wallet",
+      "type": "object",
+      "description": "Represents a user's digital gold wallet.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the wallet."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User who owns this wallet. (Relationship: User 1:1 Wallet)"
+        },
+        "grams": {
+          "type": "number",
+          "description": "Total grams of gold in the wallet."
+        },
+        "balance": {
+          "type": "number",
+          "description": "The balance in the given currency (INR). Derived from grams."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency of the wallet."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "grams"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a transaction in the digital gold app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the transaction."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User involved in the transaction. (Relationship: User 1:N Transaction)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of transaction (e.g., 'buy', 'sell', 'redeem', 'referral')."
+        },
+        "grams": {
+          "type": "number",
+          "description": "Amount of gold involved in the transaction (in grams)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount of money involved in the transaction (in INR)."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Date and time of the transaction.",
+          "format": "date-time"
+        },
+        "transactionCost": {
+          "type": "number",
+          "description": "Transaction cost (GST, taxes, fees)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the transaction (pending, completed, failed)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "grams",
+        "amount",
+        "timestamp"
+      ]
+    },
+    "GoldRate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GoldRate",
+      "type": "object",
+      "description": "Represents the current gold rate.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the gold rate entry."
+        },
+        "ratePerGram": {
+          "type": "number",
+          "description": "Current gold rate per gram (base rate)."
+        },
+        "margin": {
+          "type": "number",
+          "description": "Margin added to the base rate (percentage)."
+        },
+        "gst": {
+          "type": "number",
+          "description": "Goods and Services Tax (GST) applicable (percentage)."
+        },
+        "sellRatePerGram": {
+          "type": "number",
+          "description": "Selling rate per gram (calculated with margin and GST)."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Date and time when the gold rate was updated.",
+          "format": "date-time"
+        },
+        "adminId": {
+          "type": "string",
+          "description": "Reference to Admin who updated the rate. (Relationship: Admin 1:N GoldRate)"
+        }
+      },
+      "required": [
+        "id",
+        "ratePerGram",
+        "margin",
+        "gst",
+        "sellRatePerGram",
+        "timestamp"
+      ]
+    },
+    "ReferralReward": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferralReward",
+      "type": "object",
+      "description": "Represents a referral reward setting.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the referral reward setting."
+        },
+        "purchaseThresholdGrams": {
+          "type": "number",
+          "description": "Purchase threshold (in grams) to unlock the reward."
+        },
+        "rewardAmount": {
+          "type": "number",
+          "description": "Reward amount (in INR or grams of gold)."
+        },
+        "adminId": {
+          "type": "string",
+          "description": "Reference to Admin who set the reward. (Relationship: Admin 1:N ReferralReward)"
+        }
+      },
+      "required": [
+        "id",
+        "purchaseThresholdGrams",
+        "rewardAmount"
+      ]
+    },
+    "RedeemRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RedeemRequest",
+      "type": "object",
+      "description": "Represents a redeem request for physical gold.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the redeem request."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User who is making the redeem request. (Relationship: User 1:N RedeemRequest)"
+        },
+        "grams": {
+          "type": "number",
+          "description": "Amount of gold to redeem (in grams)."
+        },
+        "redeemCode": {
+          "type": "string",
+          "description": "Unique redeem code/token generated for the request."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the redeem request (e.g., 'pending', 'approved', 'rejected', 'redeemed')."
+        },
+        "requestTimestamp": {
+          "type": "string",
+          "description": "Date and time when the redeem request was created.",
+          "format": "date-time"
+        },
+        "approvalTimestamp": {
+          "type": "string",
+          "description": "Date and time when the redeem request was approved (if applicable).",
+          "format": "date-time"
+        },
+        "adminId": {
+          "type": "string",
+          "description": "Reference to Admin who approved the request. (Relationship: Admin 1:N RedeemRequest)"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "grams",
+        "redeemCode",
+        "status",
+        "requestTimestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Uses path-based ownership for user data access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "Indicates admin privileges. Document existence grants admin role to the user.  Reuses the 'Admin' entity schema for data consistency.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the admin user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/wallets/{walletId}",
+        "definition": {
+          "entityName": "Wallet",
+          "schema": {
+            "$ref": "#/backend/entities/Wallet"
+          },
+          "description": "Stores user's digital gold wallet. Path-based ownership ensures only the user can access their wallet data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "walletId",
+              "description": "The unique identifier for the user's wallet."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores user's transaction history. Path-based ownership ensures only the user can access their transaction data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/redeemRequests/{redeemRequestId}",
+        "definition": {
+          "entityName": "RedeemRequest",
+          "schema": {
+            "$ref": "#/backend/entities/RedeemRequest"
+          },
+          "description": "Stores user's redeem requests. Path-based ownership ensures only the user can access their redeem request data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "redeemRequestId",
+              "description": "The unique identifier for the redeem request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/goldRates/{goldRateId}",
+        "definition": {
+          "entityName": "GoldRate",
+          "schema": {
+            "$ref": "#/backend/entities/GoldRate"
+          },
+          "description": "Stores historical gold rates. Accessible only to admins.",
+          "params": [
+            {
+              "name": "goldRateId",
+              "description": "The unique identifier for the gold rate entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/referralRewards/{referralRewardId}",
+        "definition": {
+          "entityName": "ReferralReward",
+          "schema": {
+            "$ref": "#/backend/entities/ReferralReward"
+          },
+          "description": "Stores referral reward configurations. Accessible only to admins.",
+          "params": [
+            {
+              "name": "referralRewardId",
+              "description": "The unique identifier for the referral reward setting."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the Ram Jewellers Digital Gold app, focusing on authorization independence, clarity, and scalability. It follows the principle of denormalization to avoid complex security rules and ensure efficient data access. The structure segregates data based on access needs and employs consistent access modeling using path-based ownership and membership maps where appropriate.\n\n**Authorization Independence:**  Crucially, authorization is designed to be independent.  Where subcollections depend on parent data (e.g., a Transaction belonging to a User), relevant user attributes are denormalized into the subcollection documents.  This eliminates the need for `get()` calls in security rules, allowing for atomic operations and improved debuggability.\n\n**QAPs (Rules are not Filters):** The data structure supports secure list operations by segregating data with different access requirements into separate collections. For example, admin-related data like GoldRate and ReferralReward configurations are stored in collections accessible only to admins.  User-owned data is structured under `/users/{userId}` to ensure users can only access their own data.\n\n**Path-Based Ownership:** User-owned data such as wallets, transactions, and redeem requests are nested under the `/users/{userId}` collection. This structure simplifies security rules, as ownership is implicit in the path.  For instance, only the user with the corresponding `userId` can access `/users/{userId}/wallets/{walletId}`.\n\n**Global Roles (DBAC):** Admin privileges are managed through the `/roles_admin/{uid}` collection. The existence of a document in this collection grants admin access, simplifying role-based authorization rules without relying on custom claims.\n\n**Data Clarity and Predictability:** Each entity has a well-defined schema, promoting consistency. Timestamps are used to track creation and modification times.  This approach ensures that the data structure is predictable and easy to maintain."
+  }
+}
+

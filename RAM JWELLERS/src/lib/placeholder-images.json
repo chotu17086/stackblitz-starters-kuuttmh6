@@ -1,0 +1,11 @@
+{
+  "placeholderImages": [
+    {
+      "id": "login-hero",
+      "description": "Abstract gold patterns on a dark background, evoking luxury.",
+      "imageUrl": "https://images.unsplash.com/photo-1517196084897-498e0abd7c2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnb2xkJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzU5NzE1NDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold abstract"
+    }
+  ]
+}
+
